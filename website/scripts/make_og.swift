@@ -43,9 +43,9 @@ func draw(_ text: String, at p: NSPoint, font: NSFont, color: NSColor) {
     (text as NSString).draw(at: p, withAttributes: [.font: font, .foregroundColor: color])
 }
 draw("Nocturne", at: NSPoint(x: 80, y: 250), font: serif(112, .bold), color: .white)
-draw("Keep your Mac awake,", at: NSPoint(x: 84, y: 160), font: NSFont.systemFont(ofSize: 40, weight: .medium),
+draw("Keep your Mac awake", at: NSPoint(x: 84, y: 160), font: NSFont.systemFont(ofSize: 40, weight: .medium),
      color: NSColor(white: 1, alpha: 0.92))
-draw("one click away.", at: NSPoint(x: 84, y: 108), font: NSFont.systemFont(ofSize: 40, weight: .medium),
+draw("from the menu bar.", at: NSPoint(x: 84, y: 108), font: NSFont.systemFont(ofSize: 40, weight: .medium),
      color: NSColor(white: 1, alpha: 0.92))
 draw("Open-source menu bar app for macOS", at: NSPoint(x: 84, y: 48),
      font: NSFont.systemFont(ofSize: 24, weight: .regular), color: NSColor(white: 1, alpha: 0.6))

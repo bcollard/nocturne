@@ -1,8 +1,9 @@
 # Nocturne website
 
 Static site for the app, served at <https://nocturne.runlocal.dev/>. Hand-rolled
-HTML, CSS and one small script: no build step, no framework. Same structure as the
-Pastiche site.
+HTML, CSS and one small script: no build step, no framework. Its layout (fixed
+sidebar, ruled label/content rows, night palette) is deliberately different from
+the other project sites. Headings are plain statements.
 
 ```
 website/
@@ -10,7 +11,7 @@ website/
 ├── privacy.html      privacy policy
 ├── 404.html          uses root-absolute paths on purpose
 ├── styles.css        design tokens + everything else
-├── app.js            theme toggle, copy buttons, hero menu demo
+├── app.js            theme toggle, copy buttons, install tabs, sidebar highlight, menu demo
 ├── robots.txt  sitemap.xml
 ├── assets/           favicon.svg, icon.png, apple-touch-icon.png, og-image.png
 └── scripts/make_og.swift   regenerates assets/og-image.png

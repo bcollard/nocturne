@@ -24,19 +24,17 @@
   </script>
 </head>
 <body>
-<nav class="nav" aria-label="Main">
-  <a class="brand" href="./" aria-label="Nocturne, home">
-    <img src="assets/icon.png" alt="" width="30" height="30"><strong>Nocturne</strong>
-  </a>
-  <div class="nav-links">
+<main class="page">
+  <header class="page-top">
+    <a class="brand" href="./" aria-label="Nocturne, home">
+      <img src="assets/icon.png" alt="" width="40" height="40">
+      <span><strong>Nocturne</strong><small>Privacy policy</small></span>
+    </a>
     <a href="./#install">Install</a>
     <a href="https://github.com/bcollard/nocturne">GitHub</a>
-    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
-  </div>
-</nav>
-
-<main class="container">
-  <article class="prose">
+    <button class="theme" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </header>
+  <article>
     <h1>Privacy</h1>
     <p class="meta">Last updated 6 December 2026</p>
 
@@ -73,16 +71,11 @@
     <h2>Contact</h2>
     <p><a href="https://github.com/bcollard/nocturne/issues">Open an issue</a>. The source is public, so you can check every statement above against the code.</p>
   </article>
+  <footer class="foot">
+    <span>© 2026 Baptiste Collard · <a href="https://opensource.org/licenses/MIT">MIT licensed</a></span>
+    <span><a href="./">Home</a> · <a href="https://github.com/bcollard/nocturne">Source</a></span>
+  </footer>
 </main>
-
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>© 2026 Baptiste Collard · <a href="https://opensource.org/licenses/MIT">MIT licensed</a></div>
-      <nav aria-label="Footer"><a href="./">Home</a><a href="https://github.com/bcollard/nocturne">Source</a></nav>
-    </div>
-  </div>
-</footer>
 <script src="app.js" defer></script>
 </body>
 </html>
