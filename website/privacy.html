@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DV5S4HV49V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DV5S4HV49V');
+  </script>
+  <title>Privacy — Nocturne</title>
+  <meta name="description" content="What Nocturne stores, where, and what it never does.">
+  <link rel="canonical" href="https://nocturne.runlocal.dev/privacy.html">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="./" aria-label="Nocturne, home">
+    <img src="assets/icon.png" alt="" width="30" height="30"><strong>Nocturne</strong>
+  </a>
+  <div class="nav-links">
+    <a href="./#install">Install</a>
+    <a href="https://github.com/bcollard/nocturne">GitHub</a>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main class="container">
+  <article class="prose">
+    <h1>Privacy</h1>
+    <p class="meta">Last updated 6 December 2026</p>
+
+    <p>The Nocturne app collects no data. It has no accounts, no analytics and no networking code. It runs in the macOS App Sandbox with no entitlements beyond the sandbox itself, so it cannot reach the network or your files.</p>
+
+    <h2>What the app stores</h2>
+    <p>Three settings, in the app's sandbox container (<code>~/Library/Containers/io.github.bcollard.Nocturne/</code>):</p>
+    <table>
+      <tr><th>Setting</th><th>Value</th></tr>
+      <tr><td>Keep Display On</td><td>on or off</td></tr>
+      <tr><td>Stay Awake at Launch</td><td>on or off</td></tr>
+      <tr><td>Open at Login</td><td>kept by macOS in its login-item list, not by Nocturne</td></tr>
+    </table>
+    <p>Nothing is sent anywhere.</p>
+
+    <h2>What macOS can see</h2>
+    <p>While a session runs, macOS lists Nocturne's power assertion, named "Nocturne is keeping this Mac awake", in <code>pmset -g assertions</code> and in the power logs. That is the operating system's own record, available only on your Mac.</p>
+
+    <h2>Delete your data</h2>
+    <p>Quit Nocturne, delete the app, then delete the container folder above. With Homebrew, <code>brew uninstall --zap --cask nocturne</code> does both.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li>None are requested. No Accessibility, no Screen Recording, no Full Disk Access.</li>
+      <li><strong>Open at login</strong> is optional and off by default.</li>
+    </ul>
+
+    <h2>This website</h2>
+    <p>This website, unlike the app, uses Google Analytics to count visits. It loads Google's <code>gtag.js</code> script, which sets first-party <code>_ga</code> cookies and sends Google the page you view, the referring page, your approximate location and your device type. I use it only to see how many people visit and how they find the site. It loads no other third-party scripts or fonts. The dark-mode button stores <code>light</code> or <code>dark</code> in your browser's local storage. That value never leaves your device. The web host may keep ordinary access logs. This site does not read them.</p>
+
+    <h2>Contact</h2>
+    <p><a href="https://github.com/bcollard/nocturne/issues">Open an issue</a>. The source is public, so you can check every statement above against the code.</p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>© 2026 Baptiste Collard · <a href="https://opensource.org/licenses/MIT">MIT licensed</a></div>
+      <nav aria-label="Footer"><a href="./">Home</a><a href="https://github.com/bcollard/nocturne">Source</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

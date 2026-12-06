@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DV5S4HV49V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DV5S4HV49V');
+  </script>
+
+  <title>Nocturne — keep your Mac awake from the menu bar</title>
+  <meta name="description" content="Nocturne is a small open-source menu bar app that keeps your Mac awake, indefinitely or for a set time. No permissions, no tracking, sandboxed.">
+  <link rel="canonical" href="https://nocturne.runlocal.dev/">
+
+  <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111017" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="Nocturne">
+  <meta name="author" content="Baptiste Collard">
+  <meta name="generator" content="hand-rolled HTML">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Slack / Discord / iMessage -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nocturne">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://nocturne.runlocal.dev/">
+  <meta property="og:title" content="Nocturne — keep your Mac awake from the menu bar">
+  <meta property="og:description" content="Open-source menu bar app for macOS. One click, and your Mac stays awake until you say so.">
+  <meta property="og:image" content="https://nocturne.runlocal.dev/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nocturne: keep your Mac awake from the menu bar.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nocturne — keep your Mac awake from the menu bar">
+  <meta name="twitter:description" content="Open-source menu bar app for macOS. One click, and your Mac stays awake until you say so.">
+  <meta name="twitter:image" content="https://nocturne.runlocal.dev/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Applied before first paint so a saved theme choice never flashes the wrong one. -->
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Nocturne",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 14 or later",
+    "description": "An open-source menu bar app that keeps your Mac awake, indefinitely or for a set time.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://opensource.org/licenses/MIT",
+    "author": { "@type": "Person", "name": "Baptiste Collard" }
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="./" aria-label="Nocturne, home">
+    <img src="assets/icon.png" alt="" width="30" height="30">
+    <strong>Nocturne</strong>
+  </a>
+  <div class="nav-links">
+    <a class="hide-sm" href="#features">Features</a>
+    <a class="hide-sm" href="#how">How it works</a>
+    <a href="#install">Install</a>
+    <a class="hide-sm" href="#faq">FAQ</a>
+    <a href="https://github.com/bcollard/nocturne">GitHub</a>
+    <a class="nav-version hide-sm" data-release href="https://github.com/bcollard/nocturne/releases/latest" title="Latest release">v1.0.0</a>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ================= Hero ================= -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Open source · Native Swift · macOS 14+</div>
+      <h1>Keep your Mac awake, <em>one click</em> away.</h1>
+      <p class="lede">Nocturne is a menu bar app that stops your Mac from going to sleep. Click the moon, pick <strong>Stay Awake</strong> or a duration, and get on with the long build, the download or the presentation.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#install">Get Nocturne</a>
+        <a class="btn btn-ghost" href="https://github.com/bcollard/nocturne">View the source</a>
+      </div>
+      <ul class="facts">
+        <li>MIT licensed</li>
+        <li>No permissions</li>
+        <li>Sandboxed</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <!-- An illustration of the real menu, built in HTML so it follows light/dark. -->
+      <div class="mock" id="mock" aria-hidden="true">
+        <div class="mock-bar">
+          <div class="left"><b>Terminal</b><span>Shell</span><span>Edit</span><span>View</span></div>
+          <div class="right">
+            <span class="moon" id="mockMoon">
+              <svg class="off" viewBox="0 0 24 24"><path d="M11 4a8.5 8.5 0 1 0 9 9 6.6 6.6 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><text x="15.5" y="9" font-size="8" font-weight="700" font-family="-apple-system, sans-serif">z</text></svg>
+              <svg class="on" viewBox="0 0 24 24"><path d="M11 4a8.5 8.5 0 1 0 9 9 6.6 6.6 0 0 1-9-9Z"/><path d="m18 2 .7 1.8 1.8.7-1.8.7L18 7l-.7-1.8-1.8-.7 1.8-.7Zm3.4 5.6.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4Z"/></svg>
+            </span>
+            <span>◉</span><span>▮▮▮</span><span id="mockClock">Fri 23:41</span>
+          </div>
+        </div>
+        <div class="mock-desk">
+          <div class="mock-menu" id="mockMenu">
+            <div class="row dim" id="mockStatus">Sleep allowed</div>
+            <hr>
+            <div class="row" id="mockToggle">Stay Awake<span class="key">⌘S</span></div>
+            <div class="row sub" id="mockFor">Stay Awake For</div>
+            <hr>
+            <div class="row" id="mockDisplay">Keep Display On</div>
+            <div class="row">Stay Awake at Launch</div>
+            <div class="row check">Open at Login</div>
+            <hr>
+            <div class="row">About Nocturne</div>
+            <div class="row">Quit Nocturne<span class="key">⌘Q</span></div>
+            <div class="submenu" id="mockSub">
+              <div class="row">15 Minutes</div>
+              <div class="row">30 Minutes</div>
+              <div class="row" id="mockHour">1 Hour</div>
+              <div class="row">2 Hours</div>
+              <div class="row">4 Hours</div>
+              <div class="row">8 Hours</div>
+            </div>
+          </div>
+          <div class="mock-note" id="mockNote">$ pmset -g assertions | grep Nocturne<br><span id="mockAssert">(nothing held)</span></div>
+        </div>
+      </div>
+      <p class="sr-only">The Nocturne menu: a status line, Stay Awake, Stay Awake For with durations from 15 minutes to 8 hours, and checkmarks for Keep Display On, Stay Awake at Launch and Open at Login.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Features ================= -->
+<section class="section section-alt" id="features">
+  <div class="container">
+    <div class="section-head"><h2>Features</h2></div>
+    <div class="cards">
+      <article class="card"><div class="glyph">☾</div><h3>One click</h3>
+        <p><strong>Stay Awake</strong> holds the Mac awake until you choose <strong>Allow Sleep</strong>.</p></article>
+      <article class="card"><div class="glyph">◷</div><h3>Timed sessions</h3>
+        <p>15 minutes to 8 hours. The menu shows the time left, and sleep comes back on its own.</p></article>
+      <article class="card"><div class="glyph">▭</div><h3>Display too</h3>
+        <p><strong>Keep Display On</strong> stops the screen from dimming as well. It applies to a running session at once.</p></article>
+      <article class="card"><div class="glyph">⏻</div><h3>At login</h3>
+        <p>Open at login, and optionally start a session as soon as Nocturne opens.</p></article>
+      <article class="card"><div class="glyph">⛨</div><h3>No permissions</h3>
+        <p>Sandboxed. No Accessibility, no network, no files. Nothing to grant.</p></article>
+      <article class="card"><div class="glyph">↺</div><h3>Fails safe</h3>
+        <p>If Nocturne quits or crashes, macOS drops its hold right away. Your Mac cannot get stuck awake.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= How it works ================= -->
+<section class="section" id="how">
+  <div class="container split">
+    <div class="section-head" style="margin-bottom:0"><h2>How it works</h2>
+      <p>Nocturne holds a power assertion, the same mechanism the built-in <code>caffeinate</code> command uses. No mouse jiggling, no <code>sudo</code>.</p></div>
+    <div>
+      <ul class="list">
+        <li><span><strong>Default.</strong> <code>PreventUserIdleSystemSleep</code>: the Mac stays awake, the display may still sleep.</span></li>
+        <li><span><strong>Keep Display On.</strong> Adds <code>PreventUserIdleDisplaySleep</code>: the screen stays on too.</span></li>
+        <li><span><strong>Check it yourself.</strong> macOS lists every assertion and who holds it:<code class="block">pmset -g assertions | grep Nocturne</code></span></li>
+      </ul>
+      <div class="callout" style="margin-top:18px">
+        <strong>Closing the lid still sleeps the Mac</strong> unless it is on power with an external display. Overriding lid sleep needs <code>sudo pmset disablesleep 1</code>, which Nocturne deliberately does not do.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Install ================= -->
+<section class="section section-alt" id="install">
+  <div class="container split">
+    <div class="section-head" style="margin-bottom:0"><h2>Install</h2>
+      <p>Requires macOS 14 or later. Releases are signed, notarized and universal.</p></div>
+    <div>
+      <p class="method">Homebrew</p>
+      <div class="codeblock">
+        <button class="copy" type="button" data-copy="brew tap bcollard/nocturne&#10;brew trust --tap bcollard/nocturne&#10;brew install --cask nocturne">Copy</button>
+<pre><code>brew tap bcollard/nocturne
+brew trust --tap bcollard/nocturne
+brew install --cask nocturne</code></pre>
+      </div>
+      <p class="note">Update with <code>brew upgrade --cask nocturne</code>. Homebrew 6 and later asks you to trust third-party taps.</p>
+
+      <p class="method">Download</p>
+      <p class="note" style="margin-top:0">Get the zip from the <a href="https://github.com/bcollard/nocturne/releases">releases page</a> and move Nocturne.app to Applications.</p>
+
+      <p class="method">From source</p>
+      <div class="codeblock">
+        <button class="copy" type="button" data-copy="git clone https://github.com/bcollard/nocturne.git&#10;cd nocturne &amp;&amp; make install">Copy</button>
+<pre><code>git clone https://github.com/bcollard/nocturne.git
+cd nocturne &amp;&amp; make install</code></pre>
+      </div>
+      <p class="note">Needs the Xcode command-line tools. A local build targets your Mac's architecture.</p>
+
+      <ol class="steps" style="margin-top:30px">
+        <li><span>Find the moon in the menu bar. There is no Dock icon.</span></li>
+        <li><span>Click it and choose <strong>Stay Awake</strong>, or a duration under <strong>Stay Awake For</strong>.</span></li>
+        <li><span>The moon fills in while a session runs. Choose <strong>Allow Sleep</strong> to end it early.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head"><h2>FAQ</h2></div>
+    <div class="faq">
+      <details><summary>How is it different from <code>caffeinate</code>?</summary>
+        <p>Same mechanism, with a menu instead of a terminal window to keep open. <code>caffeinate -i</code> equals Nocturne's default; <code>caffeinate -d</code> equals Keep Display On.</p></details>
+      <details><summary>And from Amphetamine?</summary>
+        <p>Amphetamine uses the same power assertions and adds triggers, mouse movement and a closed-lid mode with a root helper. Nocturne keeps only the assertions and timed sessions. If you need triggers, use Amphetamine.</p></details>
+      <details><summary>Will my chat status stay "active"?</summary>
+        <p>Probably not. Chat apps watch for keyboard and mouse input, not for sleep. Nocturne does not fake input.</p></details>
+      <details><summary>Does the screen saver still start?</summary>
+        <p>Without Keep Display On, yes. With it, the display stays on. A screen saver set to a shorter delay than display sleep can still start.</p></details>
+      <details><summary>What happens if I quit Nocturne?</summary>
+        <p>The session ends and normal sleep settings apply again. macOS releases the assertion when the process exits, even after a crash.</p></details>
+      <details><summary>Does it run on Intel Macs?</summary>
+        <p>Releases are universal. A local build targets the Mac it was built on.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><strong style="color:var(--text);font-family:var(--serif);font-size:1.1rem">Nocturne</strong><br>
+        © 2026 Baptiste Collard · <a href="https://opensource.org/licenses/MIT">MIT licensed</a></div>
+      <nav aria-label="Footer">
+        <a href="https://github.com/bcollard/nocturne">Source</a>
+        <a href="https://github.com/bcollard/nocturne/issues">Issues</a>
+        <a href="https://github.com/bcollard/nocturne/releases">Releases</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+    <p class="legal">Not affiliated with Apple Inc. or the makers of Amphetamine. macOS is a trademark of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
