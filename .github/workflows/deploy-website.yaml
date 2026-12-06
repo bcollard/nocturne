@@ -50,6 +50,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0    # sitemap <lastmod> comes from git history
 
       - name: Refuse to mirror an incomplete site
         # `rsync -d` deletes anything in the bucket that is not in the source.
@@ -79,7 +81,20 @@ jobs:
           fi
           sed -i -E "/data-release/ s#>v[^<]*</a>#>${tag}</a>#" "${SITE_DIR}/index.html"
           grep -q "data-release.*>${tag}</a>" "${SITE_DIR}/index.html"
+          # Same version in the SoftwareApplication structured data.
+          sed -i -E "s#(\"softwareVersion\": \")[^\"]*#\1${tag#v}#" "${SITE_DIR}/index.html"
+          grep -q "\"softwareVersion\": \"${tag#v}\"" "${SITE_DIR}/index.html"
           echo "Latest release: $tag"
+
+      - name: Stamp sitemap dates
+        # <lastmod> = date of the last commit that touched each page.
+        run: |
+          for page in index.html privacy.html; do
+            day="$(git log -1 --format=%cs -- "${SITE_DIR}/${page}")"
+            loc="https://nocturne.runlocal.dev/"; [ "$page" = index.html ] || loc="${loc}${page}"
+            sed -i -E "s#(<loc>${loc}</loc><lastmod>)[^<]*#\1${day}#" "${SITE_DIR}/sitemap.xml"
+          done
+          cat "${SITE_DIR}/sitemap.xml"
 
       - name: Auth via Workload Identity Federation
         uses: google-github-actions/auth@v3
@@ -114,7 +129,7 @@ jobs:
 
       - name: Verify the upload
         run: |
-          gsutil ls "gs://${BUCKET}/index.html" "gs://${BUCKET}/privacy.html" "gs://${BUCKET}/assets/og-image.png"
+          gsutil ls "gs://${BUCKET}/index.html" "gs://${BUCKET}/privacy.html" "gs://${BUCKET}/assets/og-image.jpg"
           echo "objects in bucket: $(gsutil ls -r "gs://${BUCKET}/**" | grep -vc ':$')"
 
       - name: Summary

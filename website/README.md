@@ -24,12 +24,21 @@ cd website && python3 -m http.server 8765
 # http://localhost:8765/
 ```
 
-`assets/icon.png` is the 512 pt @2x render of `Tools/make_icon.swift`. To regenerate
-the social card:
+`assets/icon.png` is the 512 pt @2x render of `Tools/make_icon.swift`. The social
+card is rendered as PNG and published as a JPEG (about 75 KB; some apps skip link
+previews over 300 KB):
 
 ```sh
-swift website/scripts/make_og.swift website/assets/icon.png website/assets/og-image.png
+swift website/scripts/make_og.swift website/assets/icon.png /tmp/og.png
+sips -s format jpeg -s formatOptions 85 /tmp/og.png --out website/assets/og-image.jpg
 ```
+
+## Search
+
+- Structured data: `SoftwareApplication` and `FAQPage` JSON-LD in `index.html`. The
+  FAQ markup mirrors the visible Questions list; change both together.
+- The deploy stamps the latest release into the nav and into `softwareVersion`, and
+  each page's last commit date into `sitemap.xml`.
 
 ## Deploying
 

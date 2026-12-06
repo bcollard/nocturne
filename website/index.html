@@ -29,15 +29,16 @@
   <meta property="og:url" content="https://nocturne.runlocal.dev/">
   <meta property="og:title" content="Nocturne — keep your Mac awake from the menu bar">
   <meta property="og:description" content="Open-source menu bar app for macOS. Timed or indefinite sessions, lid-closed mode, no permissions.">
-  <meta property="og:image" content="https://nocturne.runlocal.dev/assets/og-image.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://nocturne.runlocal.dev/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nocturne: keep your Mac awake from the menu bar.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nocturne — keep your Mac awake from the menu bar">
   <meta name="twitter:description" content="Open-source menu bar app for macOS. Timed or indefinite sessions, lid-closed mode, no permissions.">
-  <meta name="twitter:image" content="https://nocturne.runlocal.dev/assets/og-image.png">
+  <meta name="twitter:image" content="https://nocturne.runlocal.dev/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="Nocturne: keep your Mac awake from the menu bar.">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -49,17 +50,79 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Nocturne",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "macOS 14 or later",
-    "description": "An open-source menu bar app that keeps your Mac awake, indefinitely or for a set time.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "license": "https://opensource.org/licenses/MIT",
-    "author": { "@type": "Person", "name": "Baptiste Collard" }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Nocturne",
+  "url": "https://nocturne.runlocal.dev/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14 or later",
+  "softwareVersion": "1.0.0",
+  "downloadUrl": "https://github.com/bcollard/nocturne/releases/latest",
+  "image": "https://nocturne.runlocal.dev/assets/icon.png",
+  "description": "An open-source menu bar app that keeps your Mac awake, indefinitely or for a set time, with the lid open or closed.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": [
+    "https://github.com/bcollard/nocturne"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Baptiste Collard"
   }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is it different from caffeinate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Same mechanism, with a menu instead of a terminal window to keep open, plus timers and a lid-closed mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is it different from Amphetamine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amphetamine uses the same assertions and adds triggers, cursor movement, Drive Alive and statistics. Nocturne keeps sessions, the display and lid-closed options, sounds and a battery cut-off. If you need triggers, use Amphetamine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my chat status stay active?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Probably not. Chat apps watch for keyboard and mouse input, not for sleep. Nocturne does not fake input."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the screen saver still start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Without Keep Display On, yes. With it, the display stays on, but a screen saver set to a shorter delay can still start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it run on Intel Macs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Releases are universal."
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
