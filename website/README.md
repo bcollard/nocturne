@@ -62,5 +62,7 @@ for images). `README.md` and `scripts/` stay out of the bucket.
 
 ## Analytics
 
-Like the Pastiche site, the page loads Google Analytics (`G-DV5S4HV49V`), and
-`privacy.html` says so. The app itself makes no network connections.
+Every page loads Google Tag Manager container `GTM-K7WGBDF4`, which sends to the
+Google Analytics property `G-Q59Q3MQPPV`. Tags are managed in Tag Manager, not in
+the HTML. `privacy.html` says the site uses Google Analytics; update it if the
+container ever loads anything else. The app itself makes no network connections.
