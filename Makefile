@@ -35,6 +35,24 @@ CONTENTS    := $(APP_BUNDLE)/Contents
 MACOS_DIR   := $(CONTENTS)/MacOS
 RES_DIR     := $(CONTENTS)/Resources
 ICONSET     := $(DIST_DIR)/AppIcon.iconset
+HELPER_NAME := NocturneHelper
+HELPER_ID   := $(BUNDLE_ID).helper
+HELPER_PLIST := $(BUNDLE_ID).helper.plist
+DAEMONS_DIR := $(CONTENTS)/Library/LaunchDaemons
+
+# Sign the helper first, then the app (codesign is not --deep). $(1) is the
+# timestamp flag: none for local builds, a secure one for notarization.
+define sign_bundle
+	codesign --force $(1) --sign "$(SIGN_IDENTITY)" \
+		--identifier $(HELPER_ID) \
+		--options runtime \
+		"$(MACOS_DIR)/$(HELPER_NAME)"
+	codesign --force $(1) --sign "$(SIGN_IDENTITY)" \
+		--identifier $(BUNDLE_ID) \
+		--entitlements Resources/$(APP_NAME).entitlements \
+		--options runtime \
+		"$(APP_BUNDLE)"
+endef
 
 .PHONY: all build test app icon run install uninstall clean relaunch requirement notarize package release
 
@@ -62,15 +80,14 @@ $(DIST_DIR)/AppIcon.icns: Tools/make_icon.swift
 app: build $(DIST_DIR)/AppIcon.icns
 	@rm -rf "$(APP_BUNDLE)"
 	@mkdir -p "$(MACOS_DIR)" "$(RES_DIR)"
+	@mkdir -p "$(DAEMONS_DIR)"
 	cp "$(BUILD_DIR)/$(APP_NAME)" "$(MACOS_DIR)/$(APP_NAME)"
+	cp "$(BUILD_DIR)/$(HELPER_NAME)" "$(MACOS_DIR)/$(HELPER_NAME)"
+	cp "Resources/$(HELPER_PLIST)" "$(DAEMONS_DIR)/$(HELPER_PLIST)"
 	cp "$(DIST_DIR)/AppIcon.icns" "$(RES_DIR)/AppIcon.icns"
 	sed -e 's/__VERSION__/$(VERSION)/' -e 's/__BUILD__/$(BUILD)/' \
 		Resources/Info.plist > "$(CONTENTS)/Info.plist"
-	codesign --force --timestamp=none --sign "$(SIGN_IDENTITY)" \
-		--identifier $(BUNDLE_ID) \
-		--entitlements Resources/$(APP_NAME).entitlements \
-		--options runtime \
-		"$(APP_BUNDLE)"
+	$(call sign_bundle,--timestamp=none)
 	@echo "Built $(APP_BUNDLE)"
 	@if [ "$(SIGN_IDENTITY)" = "-" ]; then \
 		echo "  Signed ad-hoc (no Developer ID certificate found)."; \
@@ -92,11 +109,7 @@ notarize: app
 	@test "$(SIGN_IDENTITY)" != "-" || { echo "notarization needs a Developer ID certificate"; exit 1; }
 	# `make app` signs with --timestamp=none so local builds work offline, but
 	# the notary service rejects anything without a secure timestamp.
-	codesign --force --timestamp --sign "$(SIGN_IDENTITY)" \
-		--identifier $(BUNDLE_ID) \
-		--entitlements Resources/$(APP_NAME).entitlements \
-		--options runtime \
-		"$(APP_BUNDLE)"
+	$(call sign_bundle,--timestamp)
 	ditto -c -k --keepParent "$(APP_BUNDLE)" "$(DIST_DIR)/$(APP_NAME).zip"
 	xcrun notarytool submit "$(DIST_DIR)/$(APP_NAME).zip" $(NOTARY_ARGS) --wait
 	xcrun stapler staple "$(APP_BUNDLE)"

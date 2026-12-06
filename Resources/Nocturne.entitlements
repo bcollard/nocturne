@@ -2,10 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Power assertions and SMAppService both work inside the sandbox, so the
-	     direct-download build is sandboxed too. Nocturne needs no other entitlement:
-	     no network, no files, no Accessibility, no Apple Events. -->
-	<key>com.apple.security.app-sandbox</key>
-	<true/>
+	<!-- Not sandboxed. macOS only lets a sandboxed app register a sandboxed
+	     launchd daemon, and the lid-closed helper must run pmset as root. Leave
+	     the app-sandbox key out entirely: background task management treats its
+	     mere presence, even set to false, as sandboxed.
+	     Nocturne still asks for no TCC permission: no Accessibility, no file
+	     access, no network. -->
 </dict>
 </plist>

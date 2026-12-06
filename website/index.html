@@ -13,7 +13,7 @@
   </script>
 
   <title>Nocturne — keep your Mac awake from the menu bar</title>
-  <meta name="description" content="Nocturne is a small open-source menu bar app that keeps your Mac awake, indefinitely or for a set time. No permissions, no tracking, sandboxed.">
+  <meta name="description" content="Nocturne is a small open-source menu bar app that keeps your Mac awake, indefinitely or for a set time. Timed sessions, lid-closed mode, no permissions, no tracking.">
   <link rel="canonical" href="https://nocturne.runlocal.dev/">
 
   <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
@@ -99,7 +99,7 @@
       <ul class="facts">
         <li>MIT licensed</li>
         <li>No permissions</li>
-        <li>Sandboxed</li>
+        <li>Works with the lid closed</li>
       </ul>
     </div>
 
@@ -159,8 +159,12 @@
         <p><strong>Keep Display On</strong> stops the screen from dimming as well. It applies to a running session at once.</p></article>
       <article class="card"><div class="glyph">⏻</div><h3>At login</h3>
         <p>Open at login, and optionally start a session as soon as Nocturne opens.</p></article>
-      <article class="card"><div class="glyph">⛨</div><h3>No permissions</h3>
-        <p>Sandboxed. No Accessibility, no network, no files. Nothing to grant.</p></article>
+      <article class="card"><div class="glyph">⊓</div><h3>Lid closed</h3>
+        <p>Optional: keep working with the lid shut. A small helper you approve once turns lid sleep off, only while a session runs.</p></article>
+      <article class="card"><div class="glyph">♪</div><h3>Sounds</h3>
+        <p>A short sound when a session starts and when a timer runs out. Turn either off in Settings.</p></article>
+      <article class="card"><div class="glyph">▮</div><h3>Battery aware</h3>
+        <p>End the session on battery at 10, 20, 30 or 50&nbsp;%. Show the time left in the menu bar.</p></article>
       <article class="card"><div class="glyph">↺</div><h3>Fails safe</h3>
         <p>If Nocturne quits or crashes, macOS drops its hold right away. Your Mac cannot get stuck awake.</p></article>
     </div>
@@ -171,7 +175,7 @@
 <section class="section" id="how">
   <div class="container split">
     <div class="section-head" style="margin-bottom:0"><h2>How it works</h2>
-      <p>Nocturne holds a power assertion, the same mechanism the built-in <code>caffeinate</code> command uses. No mouse jiggling, no <code>sudo</code>.</p></div>
+      <p>Nocturne holds a power assertion, the same mechanism the built-in <code>caffeinate</code> command uses. No mouse jiggling.</p></div>
     <div>
       <ul class="list">
         <li><span><strong>Default.</strong> <code>PreventUserIdleSystemSleep</code>: the Mac stays awake, the display may still sleep.</span></li>
@@ -179,7 +183,7 @@
         <li><span><strong>Check it yourself.</strong> macOS lists every assertion and who holds it:<code class="block">pmset -g assertions | grep Nocturne</code></span></li>
       </ul>
       <div class="callout" style="margin-top:18px">
-        <strong>Closing the lid still sleeps the Mac</strong> unless it is on power with an external display. Overriding lid sleep needs <code>sudo pmset disablesleep 1</code>, which Nocturne deliberately does not do.
+        <strong>Lid closed.</strong> Assertions do not stop lid-close sleep. With <em>Keep Awake with Lid Closed</em>, a root helper runs <code>pmset disablesleep 1</code> while a session runs, and turns it back off when the session ends or Nocturne quits or crashes. You approve the helper once in System Settings.
       </div>
     </div>
   </div>
@@ -228,7 +232,7 @@ cd nocturne &amp;&amp; make install</code></pre>
       <details><summary>How is it different from <code>caffeinate</code>?</summary>
         <p>Same mechanism, with a menu instead of a terminal window to keep open. <code>caffeinate -i</code> equals Nocturne's default; <code>caffeinate -d</code> equals Keep Display On.</p></details>
       <details><summary>And from Amphetamine?</summary>
-        <p>Amphetamine uses the same power assertions and adds triggers, mouse movement and a closed-lid mode with a root helper. Nocturne keeps only the assertions and timed sessions. If you need triggers, use Amphetamine.</p></details>
+        <p>Amphetamine uses the same power assertions and adds triggers, mouse movement and a closed-lid mode with a root helper. Nocturne keeps the assertions, timed sessions, a lid-closed mode with the same <code>pmset</code> approach, sounds and a battery cut-off. If you need triggers or cursor movement, use Amphetamine.</p></details>
       <details><summary>Will my chat status stay "active"?</summary>
         <p>Probably not. Chat apps watch for keyboard and mouse input, not for sleep. Nocturne does not fake input.</p></details>
       <details><summary>Does the screen saver still start?</summary>

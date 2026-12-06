@@ -18,7 +18,10 @@ cask "nocturne" do
 
   app "Nocturne.app"
 
+  uninstall launchctl: "io.github.bcollard.Nocturne.helper"
+
   zap trash: [
     "~/Library/Containers/io.github.bcollard.Nocturne",
+    "~/Library/Preferences/io.github.bcollard.Nocturne.plist",
   ]
 end

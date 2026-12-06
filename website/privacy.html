@@ -40,13 +40,15 @@
     <h1>Privacy</h1>
     <p class="meta">Last updated 6 December 2026</p>
 
-    <p>The Nocturne app collects no data. It has no accounts, no analytics and no networking code. It runs in the macOS App Sandbox with no entitlements beyond the sandbox itself, so it cannot reach the network or your files.</p>
+    <p>The Nocturne app collects no data. It has no accounts, no analytics and no networking code.</p>
 
     <h2>What the app stores</h2>
-    <p>Three settings, in the app's sandbox container (<code>~/Library/Containers/io.github.bcollard.Nocturne/</code>):</p>
+    <p>A few settings, in <code>~/Library/Preferences/io.github.bcollard.Nocturne.plist</code>:</p>
     <table>
       <tr><th>Setting</th><th>Value</th></tr>
       <tr><td>Keep Display On</td><td>on or off</td></tr>
+      <tr><td>Keep Awake with Lid Closed, sounds, time in menu bar</td><td>on or off</td></tr>
+      <tr><td>End on Low Battery</td><td>a percentage, or off</td></tr>
       <tr><td>Stay Awake at Launch</td><td>on or off</td></tr>
       <tr><td>Open at Login</td><td>kept by macOS in its login-item list, not by Nocturne</td></tr>
     </table>
@@ -56,11 +58,12 @@
     <p>While a session runs, macOS lists Nocturne's power assertion, named "Nocturne is keeping this Mac awake", in <code>pmset -g assertions</code> and in the power logs. That is the operating system's own record, available only on your Mac.</p>
 
     <h2>Delete your data</h2>
-    <p>Quit Nocturne, delete the app, then delete the container folder above. With Homebrew, <code>brew uninstall --zap --cask nocturne</code> does both.</p>
+    <p>Quit Nocturne, choose Settings &gt; Remove Lid-Closed Helper if you used it, delete the app, then delete the preferences file above. With Homebrew, <code>brew uninstall --zap --cask nocturne</code> does the last two.</p>
 
     <h2>Permissions</h2>
     <ul>
-      <li>None are requested. No Accessibility, no Screen Recording, no Full Disk Access.</li>
+      <li>No privacy permission is requested: no Accessibility, no Screen Recording, no Full Disk Access.</li>
+      <li><strong>Background helper</strong> is optional, used only for Keep Awake with Lid Closed. macOS asks you to allow it in Login Items. It runs as root and does one thing: <code>pmset -a disablesleep 0|1</code>.</li>
       <li><strong>Open at login</strong> is optional and off by default.</li>
     </ul>
 

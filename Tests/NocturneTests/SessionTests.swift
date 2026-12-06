@@ -113,3 +113,57 @@ final class SessionTests: XCTestCase {
         XCTAssertEqual(AppDelegate.format(65 * 60), "1 h 05 min")
     }
 }
+
+@MainActor
+final class SessionEndReasonTests: XCTestCase {
+    func testReasonsAndCallbacks() {
+        var clock = Date(timeIntervalSince1970: 0)
+        let session = Session(backend: FakeBackend(), now: { clock }, scheduleTimers: false)
+        var started = 0
+        var reasons: [Session.EndReason] = []
+        session.onStart = { started += 1 }
+        session.onEnd = { reasons.append($0) }
+
+        session.start(.seconds(60))
+        clock = clock.addingTimeInterval(60)
+        session.tick()
+        session.start(.indefinite)
+        session.stop(reason: .lowBattery)
+        session.start(.indefinite)
+        session.stop()
+
+        XCTAssertEqual(started, 3)
+        XCTAssertEqual(reasons, [.expired, .lowBattery, .user])
+    }
+
+    func testRefusedStartDoesNotCallOnStart() {
+        let backend = FakeBackend()
+        backend.refuse = true
+        let session = Session(backend: backend, scheduleTimers: false)
+        var started = 0
+        session.onStart = { started += 1 }
+        session.start(.indefinite)
+        XCTAssertEqual(started, 0)
+    }
+}
+
+final class BatteryTests: XCTestCase {
+    func testThreshold() {
+        let low = Battery.Reading(percent: 15, onBattery: true)
+        XCTAssertTrue(Battery.shouldEndSession(low, threshold: 20))
+        XCTAssertTrue(Battery.shouldEndSession(Battery.Reading(percent: 20, onBattery: true), threshold: 20))
+        XCTAssertFalse(Battery.shouldEndSession(low, threshold: 10))
+        XCTAssertFalse(Battery.shouldEndSession(low, threshold: 0), "0 means off")
+        XCTAssertFalse(Battery.shouldEndSession(Battery.Reading(percent: 5, onBattery: false), threshold: 20), "charging")
+        XCTAssertFalse(Battery.shouldEndSession(nil, threshold: 20), "no battery")
+    }
+}
+
+@MainActor
+final class FormatTests: XCTestCase {
+    func testCompact() {
+        XCTAssertEqual(AppDelegate.compact(10), "1m")
+        XCTAssertEqual(AppDelegate.compact(42 * 60), "42m")
+        XCTAssertEqual(AppDelegate.compact(65 * 60), "1:05")
+    }
+}

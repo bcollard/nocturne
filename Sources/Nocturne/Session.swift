@@ -11,6 +11,15 @@ final class Session {
         case seconds(TimeInterval)
     }
 
+    enum EndReason: Equatable {
+        /// The user chose Allow Sleep, or started a new session.
+        case user
+        /// A timed session ran out.
+        case expired
+        /// The battery fell to the configured threshold.
+        case lowBattery
+    }
+
     /// Text shown next to the assertion in `pmset -g assertions`.
     static let reason = "Nocturne is keeping this Mac awake"
 
@@ -30,6 +39,10 @@ final class Session {
 
     /// Called after every state change, on the main actor.
     var onChange: (() -> Void)?
+    /// Called when a session starts (not when one replaces another's timer).
+    var onStart: (() -> Void)?
+    /// Called when a running session ends, with the reason.
+    var onEnd: ((EndReason) -> Void)?
 
     private let backend: AssertionBackend
     private let now: () -> Date
@@ -58,6 +71,8 @@ final class Session {
         acquire()
         isActive = !heldIDs.isEmpty
 
+        if isActive { onStart?() }
+
         switch length {
         case .indefinite:
             endDate = nil
@@ -75,20 +90,21 @@ final class Session {
         onChange?()
     }
 
-    func stop() {
+    func stop(reason: EndReason = .user) {
         guard isActive else { return }
         releaseAll()
         timer?.invalidate()
         timer = nil
         isActive = false
         endDate = nil
+        onEnd?(reason)
         onChange?()
     }
 
     /// Ends the session if its time is up.
     func tick() {
         if isActive, let endDate, now() >= endDate {
-            stop()
+            stop(reason: .expired)
         }
     }
 

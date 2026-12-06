@@ -31,5 +31,8 @@ add-on for presence detection, not for preventing sleep.
 | Timed and indefinite sessions | Kept: presets from 15 minutes to 8 hours. |
 | Launch at login | Kept, through `SMAppService` instead of a helper app. |
 | Mouse movement | Dropped: needs Accessibility, and does not affect sleep. |
-| Closed-display mode | Dropped: needs a root helper and `pmset disablesleep`. |
-| Triggers | Dropped. |
+| Closed-display mode | Kept, same `pmset disablesleep` approach, through an `SMAppService` launchd daemon instead of a separately installed script. |
+| Sounds on start / end | Kept: two toggles, system sounds. |
+| End session on low battery | Kept: fixed thresholds. |
+| Time remaining in the menu bar | Kept. |
+| Triggers, Drive Alive, cursor movement, statistics, hot keys | Dropped. |
