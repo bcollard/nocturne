@@ -49,7 +49,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0    # sitemap <lastmod> comes from git history
 
@@ -97,13 +97,13 @@ jobs:
           cat "${SITE_DIR}/sitemap.xml"
 
       - name: Auth via Workload Identity Federation
-        uses: google-github-actions/auth@v3
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
         with:
           workload_identity_provider: 'projects/681025799424/locations/global/workloadIdentityPools/gitops-pool/providers/gh-provider'
           service_account: 'gha-push-gcs-nocturne@personal-218506.iam.gserviceaccount.com'
 
       - name: Set up Cloud SDK
-        uses: google-github-actions/setup-gcloud@v3
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
 
       - name: Sync website/ → gs://${{ env.BUCKET }}
         # -m parallel, -r recursive, -d true mirror (delete what is gone from the
